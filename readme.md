@@ -1,0 +1,15 @@
+# Campus Workshop Booking App
+
+## How to Prepare the Repo:
+After downloading the repo, if you have not done these steps, the app will not compile or run properly.
+Please follow the steps below if there is issues with the SQL server.
+
+* Make sure you have a local hostable version of MySql on your system and that you have admin access, this guide will not describe how to do that as it is very specific to an individual user.
+1. Use your preferred SQL workbench app (ex DataGrip, SqlWorkbench ect.)
+   * Confirm the database configurations and names in src/main/resources/application.properties. the default will be DB: CampusWorkshopBooking User: workshop_admin, Password: admin
+2. In the workbench, create a new database named ###`CampusWorkshopBooking`. Use the following SQL Command:
+### `CREATE DATABASE CampusWorkshopBooking;`
+### `CREATE USER 'workshop_admin'@'localhost' IDENTIFIED BY 'admin';`
+### `GRANT ALL privileges ON CampusWorkshopBooking.* TO 'workshop_admin'@'localhost';`
+3. After database creation, clone the repo, and open using InteliJIdea.
+4. On the Right Side, open the M (Maven) Button and refresh the dependency list to download the required dependencies.
