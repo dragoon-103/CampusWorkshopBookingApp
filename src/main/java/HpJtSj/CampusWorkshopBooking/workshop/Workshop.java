@@ -1,0 +1,60 @@
+
+/*
+package HpJtSj.CampusWorkshopBooking.workshop;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
+
+@Entity
+@Table(name = "workshop")
+public class Workshop {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    @Size(max = 100)
+    private String title;
+
+    @Column(nullable = false)
+    @Size(max = 40)
+    private String category;
+
+    @Column(nullable = false)
+    @Size(max = 100)
+    private String presenter;
+
+    @Column(nullable = false)
+    private int durationMinutes;
+
+    @Column(nullable = false)
+    private int capacity;
+
+    //constructor
+    public Workshop(String title, String category, String presenter, int durationMinutes, int capacity){
+        this.title = title;
+        this.category = category;
+        this.presenter = presenter;
+        this.durationMinutes = durationMinutes;
+        this.capacity = capacity;
+    }
+
+    //getters
+    public Long getId() { return id; }
+    public String getTitle() { return title; }
+    public String getCategory() { return category; }
+    public String getPresenter() { return presenter; }
+    public int getDurationMinutes() { return durationMinutes; }
+    public int getCapacity() { return capacity; }
+
+    //setters
+    public void setId() { this.id = id; }
+    public void setTitle() { this.title = title; }
+    public void setCategory() { this.category = category; }
+    public void setPresenter() { this.presenter = presenter; }
+    public void setDurationMinutes() { this.durationMinutes = durationMinutes; }
+    public void setCapacity() { this.capacity = capacity; }
+
+
+}
+*/
