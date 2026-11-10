@@ -12,4 +12,6 @@ Please follow the steps below if there is issues with the SQL server.
 ### `CREATE USER 'workshop_admin'@'localhost' IDENTIFIED BY 'admin';`
 ### `GRANT ALL privileges ON CampusWorkshopBooking.* TO 'workshop_admin'@'localhost';`
 3. After database creation, clone the repo, and open using InteliJIdea.
-4. On the Right Side, open the M (Maven) Button and refresh the dependency list to download the required dependencies.
+4. Open in InteliJ, and select the Option that says "Current File" on the top of the IDE
+5. Select Edit Configurations, and add new with the + in the top left corner, then search for SpringBoot, Set the name something like "CampusWorkshopServer", then select main class to HpJtSj.CampusWorkshopBooking.CampusWorkshopBookingApplication
+6. On the Right Side, open the M (Maven) Button and refresh the dependency list to download the required dependencies.
