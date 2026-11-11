@@ -1,5 +1,3 @@
-
-/*
 package HpJtSj.CampusWorkshopBooking.workshop;
 
 import jakarta.persistence.*;
@@ -55,6 +53,4 @@ public class Workshop {
     public void setDurationMinutes() { this.durationMinutes = durationMinutes; }
     public void setCapacity() { this.capacity = capacity; }
 
-
 }
-*/
