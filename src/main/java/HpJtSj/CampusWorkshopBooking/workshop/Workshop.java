@@ -31,8 +31,19 @@ public class Workshop {
 
     @Column(nullable = false)
     private int capacity;
-
-    //constructor
+    //blank constructor for initial empty object
+    public Workshop() {
+    }
+    //constructor for all the data
+    public Workshop(Long id, String title, String category, String presenter, int durationMinutes, int capacity){
+        this.id = id;
+        this.title = title;
+        this.category = category;
+        this.presenter = presenter;
+        this.durationMinutes = durationMinutes;
+        this.capacity = capacity;
+    }
+    //constructor, for the DTO
     public Workshop(String title, String category, String presenter, int durationMinutes, int capacity){
         this.title = title;
         this.category = category;

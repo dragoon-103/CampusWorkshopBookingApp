@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping("/workshops")
 public class WorkshopController {
     //routes
-    private WorkshopService workshopservice;
+    private WorkshopService workshopService;
 
     public WorkshopController(WorkshopService workshopService) { this.workshopService = workshopService; }
 
@@ -22,7 +22,7 @@ public class WorkshopController {
     @GetMapping
     public List<WorkshopResponse> getWorkshops(@RequestParam(required = false) String category) {
         if (category != null) {
-            return workshopService.category(category);
+            return workshopService.findByCategory(category);
         } else {
             return workshopService.findAll();
         }
@@ -30,16 +30,16 @@ public class WorkshopController {
 
     //search workshops with a certain title keyword
     @GetMapping("by-title")
-    public WorkshopResponse search(@RequestParam String title){
-        WorkshopResponse workshop = workshopService.search(title);
-        return workshop;
+    public List<WorkshopResponse> search(@RequestParam String title){
+        List<WorkshopResponse> workshops = workshopService.findByTitle(title);
+        return workshops;
     }
 
     //search workshops with a certain presenter
     @GetMapping("by-presenter")
-    public WorkshopResponse presenter(@RequestParam String presenter){
-        WorkshopResponse workshop = workshopService.presenter(presenter);
-        return workshop;
+    public List<WorkshopResponse> presenter(@RequestParam String presenter){
+        List<WorkshopResponse> workshops = workshopService.findByPresenter(presenter);
+        return workshops;
     }
 
     //get workshop using id
