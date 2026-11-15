@@ -25,7 +25,7 @@ public class WorkshopService {
     }
     //GET /workshops?category=career
     public List<WorkshopResponse> findByCategory(String category) {
-        return workshopRepository.findByCategoryContainingIgnoreCaseOrderByCategoryDesc(category).stream()
+        return workshopRepository.findByCategoryContainingIgnoreCaseOrderByIdAsc(category).stream()
                 .map(WorkshopResponse::from)
                 .toList();
     }

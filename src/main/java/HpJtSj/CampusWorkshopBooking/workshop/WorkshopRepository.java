@@ -17,7 +17,7 @@ public interface WorkshopRepository extends JpaRepository<Workshop, Long> {
     //SEARCH by Title
     List<Workshop> findByTitleContainingIgnoreCaseOrderByIdAsc(String title);
     //SEARCH by Category
-    List<Workshop> findByCategoryContainingIgnoreCaseOrderByCategoryDesc(String category);
+    List<Workshop> findByCategoryContainingIgnoreCaseOrderByIdAsc(String category);
     //SEARCH by Presenter
     List<Workshop> findByPresenterContainingIgnoreCaseOrderByIdAsc(String category);
 
