@@ -3,6 +3,8 @@ package HpJtSj.CampusWorkshopBooking.workshop;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @Transactional(readOnly = true)
 public class WorkshopService {
@@ -35,7 +37,7 @@ public class WorkshopService {
                 .toList();
     }
     //GET /workshops/by-presenter?presenter=James%20Wils
-    public List<WorkshopResponse> findByTitle(String presenter) {
+    public List<WorkshopResponse> findByPresenter(String presenter) {
         return workshopRepository.findByPresenterContainingIgnoreCaseOrderByIdAsc(presenter).stream()
                 .map(WorkshopResponse::from)
                 .toList();
@@ -43,29 +45,29 @@ public class WorkshopService {
     //POST Create new workshop at /workshops
     @Transactional
     public WorkshopResponse add(WorkshopRequest request) {
-        if (WorkshopRepository.existsByTitleIgnoreCaseAndPresenterIgnoreCase(request.title(), request.presenter()))
-        {
-            throw new DuplicateWorkshopException(request.title(),  request.presenter());
-        }
+        //if (WorkshopRepository.existsByTitleIgnoreCaseAndPresenterIgnoreCase(request.title(), request.presenter()))
+        //{
+        //    throw new DuplicateWorkshopException(request.title(),  request.presenter());
+        //}
         Workshop workshop = new Workshop(request.title(), request.category(), request.presenter(), request.durationMinutes(), request.capacity());
         return WorkshopResponse.from(workshopRepository.save(workshop));
     }
     //PUT Update workshop by ID at /workshops/{id}
     @Transactional
     public WorkshopResponse update(long id, WorkshopRequest request){
-        Workshop workshop = workshopRepository.findById(id).orElseThrow(() -> new WorkshopNotFoundException(id));
-        if (workshopRepository.existsByTitleIgnoreCaseAndPresenterIgnoreCaseAndIdNot(request.title(), request.presenter(), id)){
-            throw new DuplicateWorkshopException(request.title(),   request.presenter());
-        }
+        Workshop workshop = workshopRepository.findById(id).orElse(null); //orElseThrow(() -> new WorkshopNotFoundException(id));
+        //if (workshopRepository.existsByTitleIgnoreCaseAndPresenterIgnoreCaseAndIdNot(request.title(), request.presenter(), id)){
+        //    throw new DuplicateWorkshopException(request.title(),   request.presenter());
+        //}
         workshop.changeDetails(request.title(), request.category(), request.presenter(), request.durationMinutes(), request.capacity());
         return WorkshopResponse.from(workshop);
     };
     //DELETE /workshops/{id}
     @Transactional
     public void delete(long id){
-        if (!workshopRepository.existsById(id)){
-            throw new WorkshopNotFoundException(id);
-        }
+        //if (!workshopRepository.existsById(id)){
+        //    throw new WorkshopNotFoundException(id);
+        //}
         workshopRepository.deleteById(id);
     }
 }

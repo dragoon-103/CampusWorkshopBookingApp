@@ -1,7 +1,11 @@
 package HpJtSj.CampusWorkshopBooking.workshop;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
+
+import java.util.Set;
 
 @Entity
 @Table(name = "workshop")
@@ -53,4 +57,11 @@ public class Workshop {
     public void setDurationMinutes() { this.durationMinutes = durationMinutes; }
     public void setCapacity() { this.capacity = capacity; }
 
+    public void changeDetails(String title, String category, String presenter, int durationMinutes, int capacity) {
+        this.title = title;
+        this.category = category;
+        this.presenter = presenter;
+        this.durationMinutes = durationMinutes;
+        this.capacity = capacity;
+    }
 }
