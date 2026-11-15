@@ -1,5 +1,5 @@
 package HpJtSj.CampusWorkshopBooking.controllers;
-/*
+
 
 import HpJtSj.CampusWorkshopBooking.workshop.WorkshopRequest;
 import HpJtSj.CampusWorkshopBooking.workshop.WorkshopResponse;
@@ -15,13 +15,20 @@ public class WorkshopController {
 
     public WorkshopController(WorkshopService workshopService) { this.workshopService = workshopService; }
 
-    //get all workshops or get all workshops with a certain presenter
+    //get all workshops or sort workshops by category and presenter
     @GetMapping
-    public List<WorkshopResponse> getWorkshops(@RequestParam(required = false) String presenter) { //get all workshops if no presenter is provided
-        if (presenter == null) {
-            return workshopService.findAll();
+    public List<WorkshopResponse> getWorkshops(
+            @RequestParam(required = false) String presenter,
+            @RequestParam(required = false) String category) { //get all workshops if no presenter is provided
+
+        if (presenter != null && category != null) {
+            return workshopService.findByPresenterAndCategory(presenter, category);
+        } else if (category != null){
+            return workshopService.findByCategory(category);
+        } else if (presenter != null){
+            return workshopService.findByPresenter(presenter);
         } else {
-            return workshopService.findbyPresenter(presenter);
+            return workshopService.findAll();
         }
     }
 
@@ -39,6 +46,13 @@ public class WorkshopController {
         return workshop;
     }
 
+    //search workshops with a certain title keyword
+    @GetMapping("/{name}")
+    public WorkshopResponse nameSearch(@PathVariable string name){
+        WorkshopResponse workshop = workshopService.nameSearch(name);
+        return workshop;
+    }
+
     //update a workshop
     @PutMapping("/{id}")
     public WorkshopResponse updateWorkshop(@PathVariable long id, @RequestBody WorkshopRequest request) {
@@ -52,4 +66,3 @@ public class WorkshopController {
         workshopService.delete(id);
     }
 }
-*/
