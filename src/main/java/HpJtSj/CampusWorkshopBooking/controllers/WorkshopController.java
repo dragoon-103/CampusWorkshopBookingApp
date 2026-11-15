@@ -6,37 +6,40 @@ import HpJtSj.CampusWorkshopBooking.workshop.WorkshopResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import HpJtSj.CampusWorkshopBooking.workshop.WorkshopService;
 
 import java.util.List;
 
+@RestController
+@RequestMapping("/workshops")
 public class WorkshopController {
     //routes
     private WorkshopService workshopservice;
 
     public WorkshopController(WorkshopService workshopService) { this.workshopService = workshopService; }
 
-    //get all workshops or sort workshops by category and presenter
+    // default get all workshops, searching by category is optional
     @GetMapping
-    public List<WorkshopResponse> getWorkshops(
-            @RequestParam(required = false) String presenter,
-            @RequestParam(required = false) String category) { //get all workshops if no presenter is provided
-
-        if (presenter != null && category != null) {
-            return workshopService.findByPresenterAndCategory(presenter, category);
-        } else if (category != null){
-            return workshopService.findByCategory(category);
-        } else if (presenter != null){
-            return workshopService.findByPresenter(presenter);
+    public List<WorkshopResponse> getWorkshops(@RequestParam(required = false) String category) {
+        if (category != null) {
+            return workshopService.category(category);
         } else {
             return workshopService.findAll();
         }
     }
 
-    //create a workshop
-    @PostMapping
-    public ResponseEntity<WorkshopResponse> createWorkshop(@RequestBody WorkshopRequest request) {
-        WorkshopResponse workshopsaved = workshopService.add(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(workshopsaved);
+    //search workshops with a certain title keyword
+    @GetMapping("by-title")
+    public WorkshopResponse search(@RequestParam String title){
+        WorkshopResponse workshop = workshopService.search(title);
+        return workshop;
+    }
+
+    //search workshops with a certain presenter
+    @GetMapping("by-presenter")
+    public WorkshopResponse presenter(@RequestParam String presenter){
+        WorkshopResponse workshop = workshopService.presenter(presenter);
+        return workshop;
     }
 
     //get workshop using id
@@ -46,11 +49,12 @@ public class WorkshopController {
         return workshop;
     }
 
-    //search workshops with a certain title keyword
-    @GetMapping("/{name}")
-    public WorkshopResponse nameSearch(@PathVariable string name){
-        WorkshopResponse workshop = workshopService.nameSearch(name);
-        return workshop;
+
+    //create a workshop
+    @PostMapping
+    public ResponseEntity<WorkshopResponse> createWorkshop(@RequestBody WorkshopRequest request) {
+        WorkshopResponse workshopsaved = workshopService.add(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(workshopsaved);
     }
 
     //update a workshop
