@@ -15,3 +15,6 @@ Please follow the steps below if there is issues with the SQL server.
 4. Open in InteliJ, and select the Option that says "Current File" on the top of the IDE
 5. Select Edit Configurations, and add new with the + in the top left corner, then search for SpringBoot, Set the name something like "CampusWorkshopServer", then select main class to HpJtSj.CampusWorkshopBooking.CampusWorkshopBookingApplication
 6. On the Right Side, open the M (Maven) Button and refresh the dependency list to download the required dependencies.
+7. Select the Database Icon above the Maven Icon, and click the +. then data source, then Mysql 
+8. Set Name to: `campusworkshopbooking@localhost` and set URL to `jdbc:mysql://localhost:3306/campusworkshopbooking`
+9. 
