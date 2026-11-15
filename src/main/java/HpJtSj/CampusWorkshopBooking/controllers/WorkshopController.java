@@ -44,9 +44,12 @@ public class WorkshopController {
 
     //get workshop using id
     @GetMapping("/{id}")
-    public WorkshopResponse getWorkshop(@PathVariable long id) {
+    public ResponseEntity<WorkshopResponse> getWorkshop(@PathVariable long id) {
         WorkshopResponse workshop = workshopService.findById(id);
-        return workshop;
+        if (workshop == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(workshop);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(workshop);
     }
 
 
@@ -54,19 +57,30 @@ public class WorkshopController {
     @PostMapping
     public ResponseEntity<WorkshopResponse> createWorkshop(@RequestBody WorkshopRequest request) {
         WorkshopResponse workshopsaved = workshopService.add(request);
+        if (workshopsaved == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(workshopsaved);
+        }
         return ResponseEntity.status(HttpStatus.CREATED).body(workshopsaved);
     }
 
     //update a workshop
     @PutMapping("/{id}")
-    public WorkshopResponse updateWorkshop(@PathVariable long id, @RequestBody WorkshopRequest request) {
+    public ResponseEntity<WorkshopResponse> updateWorkshop(@PathVariable long id, @RequestBody WorkshopRequest request) {
         WorkshopResponse updated = workshopService.update(id, request);
-        return updated;
+        if (updated == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(updated);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(updated);
     }
 
     //delete a workshop
     @DeleteMapping("/{id}")
-    public void deleteWorkshop(@PathVariable long id) {
-        workshopService.delete(id);
+    public ResponseEntity<WorkshopResponse> deleteWorkshop(@PathVariable long id) {
+        boolean deleted = workshopService.delete(id);
+        if (!deleted) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+        return ResponseEntity.noContent().build();
     }
+
 }

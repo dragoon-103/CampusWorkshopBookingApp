@@ -59,15 +59,23 @@ public class WorkshopService {
         //if (workshopRepository.existsByTitleIgnoreCaseAndPresenterIgnoreCaseAndIdNot(request.title(), request.presenter(), id)){
         //    throw new DuplicateWorkshopException(request.title(),   request.presenter());
         //}
+        if (workshop == null){
+            return null;
+        }
         workshop.changeDetails(request.title(), request.category(), request.presenter(), request.durationMinutes(), request.capacity());
         return WorkshopResponse.from(workshop);
     };
     //DELETE /workshops/{id}
     @Transactional
-    public void delete(long id){
+    public boolean delete(long id){
+        Workshop workshop = workshopRepository.findById(id).orElse(null); //orElseThrow(() -> new WorkshopNotFoundException(id));
         //if (!workshopRepository.existsById(id)){
         //    throw new WorkshopNotFoundException(id);
         //}
+        if (workshop == null){
+            return false;
+        }
         workshopRepository.deleteById(id);
+        return true;
     }
 }
