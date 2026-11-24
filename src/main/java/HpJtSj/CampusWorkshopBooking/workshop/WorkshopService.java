@@ -29,7 +29,7 @@ public class WorkshopService {
                 .map(WorkshopResponse::from)
                 .toList();
     }
-    //the Additional requiremetns for 3 member group
+    //the Additional requirements for 3 member group
     //GET /workshops/search?title=python
     public List<WorkshopResponse> findByTitle(String title) {
         return workshopRepository.findByTitleContainingIgnoreCaseOrderByIdAsc(title).stream()
