@@ -11,12 +11,12 @@ import HpJtSj.CampusWorkshopBooking.workshop.WorkshopService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/workshops")
-public class WorkshopController {
+@RequestMapping("/api/workshops")
+public class WorkshopApiController {
     //routes
     private WorkshopService workshopService;
 
-    public WorkshopController(WorkshopService workshopService) { this.workshopService = workshopService; }
+    public WorkshopApiController(WorkshopService workshopService) { this.workshopService = workshopService; }
 
     // default get all workshops, searching by category is optional
     @GetMapping

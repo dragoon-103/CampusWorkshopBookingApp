@@ -1,0 +1,10 @@
+body {
+    text-align: center;
+    display: flex;
+    justify-content: center; /* Horizontal */
+    align-items: center;     /* Vertical */
+    height: 100vh;
+}
+.card {
+    display: inline-block;
+}

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/sharedstyle.css}">
+</head>
+<body>
+    <h1 th:text="${libraryname}">Main Menu</h1>
+    <form>
+        <button><a href='/api/workshops'>Workshop JSON List</a></button>
+    </form>
+</body>
+</html>
