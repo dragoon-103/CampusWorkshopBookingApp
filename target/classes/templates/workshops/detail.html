@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${workshop.title})}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div style="margin-bottom: 1.5rem;">
+        <a th:href="@{/workshops}" style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500;">
+            &larr; Back to workshops
+        </a>
+    </div>
+
+    <div class="card">
+        <h1 style="font-size: 2rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem;"
+            th:text="${workshop.title}">Workshop Title</h1>
+
+        <div class="detail-info">
+            <div>
+                <span class="detail-item-label">Category</span>
+                <p class="detail-item-value" th:text="${workshop.category}">Category</p>
+            </div>
+            <div>
+                <span class="detail-item-label">Presenter</span>
+                <p class="detail-item-value" th:text="${workshop.presenter}">Presenter</p>
+            </div>
+            <div>
+                <span class="detail-item-label">Starts</span>
+                <p class="detail-item-value" th:text="${#temporals.format(workshop.startTime, 'EEE, MMM d, yyyy, HH:mm')}">Date & Time</p>
+            </div>
+            <div>
+                <span class="detail-item-label">Duration</span>
+                <p class="detail-item-value" th:text="${workshop.durationMinutes} + ' minutes'">60 minutes</p>
+            </div>
+            <div>
+                <span class="detail-item-label">Capacity</span>
+                <p class="detail-item-value" th:text="${workshop.capacity} + ' seats'">25 seats</p>
+            </div>
+            <div>
+                <span class="detail-item-label">Seats left</span>
+                <p class="detail-item-value">
+                    <span th:if="${workshop.isFull}" class="badge badge-full">Full</span>
+                    <span th:unless="${workshop.isFull}" th:text="${workshop.seatsLeft}">12</span>
+                </p>
+            </div>
+        </div>
+
+        
+        <div class="booking-box">
+            
+            <div th:if="${workshop.isStarted}">
+                <p style="font-weight: 600; color: #64748b; font-size: 1.05rem;">
+                    Registration closed. This workshop has already started.
+                </p>
+            </div>
+
+            
+            <div th:if="${not workshop.isStarted and workshop.isBookedByCurrentStudent}">
+                <p style="font-weight: 600; color: #0284c7; margin-bottom: 0.5rem;">
+                    You have booked this workshop.
+                </p>
+                <a th:href="@{/bookings}" class="btn btn-secondary btn-sm">View my bookings</a>
+            </div>
+
+            
+            <div th:if="${not workshop.isStarted and not workshop.isBookedByCurrentStudent and workshop.isFull}">
+                <p style="font-weight: 600; color: #dc2626; font-size: 1.05rem;">
+                    This workshop is full.
+                </p>
+            </div>
+
+            
+            <div th:if="${not workshop.isStarted and not workshop.isBookedByCurrentStudent and not workshop.isFull}">
+                <form th:action="@{/workshops/{id}/book(id=${workshop.id})}" method="post">
+                    <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem; font-size: 1.05rem;">
+                        Book a seat
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign In')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div class="card card-auth">
+        <div class="card-header" style="text-align: center;">
+            <h2>Please sign in</h2>
+            <p>Access your workshop registrations and account</p>
+        </div>
+
+        
+        <div th:if="${loginError}" class="alert alert-danger">
+            <span th:text="${loginError}">Bad credentials</span>
+        </div>
+        <div th:if="${logoutMessage}" class="alert alert-info">
+            <span th:text="${logoutMessage}">You have been logged out.</span>
+        </div>
+        <div th:if="${successMessage}" class="alert alert-success">
+            <span th:text="${successMessage}">Account registered successfully.</span>
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username" class="form-label">Username (Email)</label>
+                <input type="email" id="username" name="username" class="form-control"
+                       placeholder="e.g. emma.clarke@college.ca" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-control"
+                       placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.7rem;">
+                Sign in
+            </button>
+        </form>
+
+        <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: #64748b;">
+            Don't have an account? <a th:href="@{/signup}">Sign up as a student</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

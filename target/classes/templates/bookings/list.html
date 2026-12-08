@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Bookings')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.75rem; color: #1e293b; font-weight: 700;">My bookings</h2>
+        <a th:href="@{/workshops}" class="btn btn-primary btn-sm">+ Browse workshops</a>
+    </div>
+
+    <div class="table-responsive" th:if="${not #lists.isEmpty(bookings)}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Workshop</th>
+                    <th>Starts</th>
+                    <th>Booked on</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="b : ${bookings}">
+                    <td>
+                        <a th:href="@{/workshops/{id}(id=${b.workshopId})}" style="font-weight: 600;"
+                           th:text="${b.workshopTitle}">Workshop Title</a>
+                    </td>
+                    <td th:text="${#temporals.format(b.workshopStartTime, 'MMM d, yyyy HH:mm')}">Starts</td>
+                    <td th:text="${#temporals.format(b.bookedAt, 'MMM d, yyyy HH:mm')}">Booked on</td>
+                    <td>
+                        
+                        <div th:if="${not b.isStarted}">
+                            <form th:action="@{/bookings/{id}/cancel(id=${b.id})}" method="post"
+                                  onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                            </form>
+                        </div>
+
+                        
+                        <div th:if="${b.isStarted}">
+                            <span class="badge badge-started">Started</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    
+    <div th:if="${#lists.isEmpty(bookings)}" class="card" style="text-align: center; padding: 3rem;">
+        <p style="font-size: 1.1rem; color: #64748b; margin-bottom: 1rem;">
+            You have no bookings yet.
+        </p>
+        <a th:href="@{/workshops}" class="btn btn-primary">Browse workshops</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

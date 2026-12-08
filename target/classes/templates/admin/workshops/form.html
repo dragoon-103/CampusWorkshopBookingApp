@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${formTitle})}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="card" style="max-width: 750px; margin: 1.5rem auto;">
+        <div class="card-header">
+            <h2 th:text="${formTitle}">Workshop Form</h2>
+            <p th:if="${isEdit}" th:text="'Editing workshop #' + ${workshopForm.id}">Editing workshop</p>
+            <p th:unless="${isEdit}">Fill in the details to schedule a new campus workshop.</p>
+        </div>
+
+        <form th:action="@{${formAction}}" th:object="${workshopForm}" method="post">
+         
+            <input type="hidden" th:field="*{id}" th:if="${isEdit}">
+
+            <div class="form-row">
+               
+                <div class="form-group">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" id="title" th:field="*{title}"
+                           class="form-control" th:classappend="${#fields.hasErrors('title')} ? 'is-invalid' : ''"
+                           placeholder="e.g. Resume Writing Essentials" required maxlength="100">
+                    <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Title error</span>
+                </div>
+
+            
+                <div class="form-group">
+                    <label for="category" class="form-label">Category</label>
+                    <input type="text" id="category" th:field="*{category}"
+                           class="form-control" th:classappend="${#fields.hasErrors('category')} ? 'is-invalid' : ''"
+                           placeholder="e.g. Career, Programming" required maxlength="40">
+                    <span class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}">Category error</span>
+                </div>
+            </div>
+
+            <div class="form-row">
+              
+                <div class="form-group">
+                    <label for="presenter" class="form-label">Presenter</label>
+                    <input type="text" id="presenter" th:field="*{presenter}"
+                           class="form-control" th:classappend="${#fields.hasErrors('presenter')} ? 'is-invalid' : ''"
+                           placeholder="e.g. James Wilson" required maxlength="100">
+                    <span class="field-error" th:if="${#fields.hasErrors('presenter')}" th:errors="*{presenter}">Presenter error</span>
+                </div>
+
+              
+                <div class="form-group">
+                    <label for="startTime" class="form-label">Start time</label>
+                    <input type="datetime-local" id="startTime" th:field="*{startTime}"
+                           class="form-control" th:classappend="${#fields.hasErrors('startTime')} ? 'is-invalid' : ''"
+                           required>
+                    <span class="field-error" th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}">Start time error</span>
+                </div>
+            </div>
+
+            <div class="form-row">
+              
+                <div class="form-group">
+                    <label for="durationMinutes" class="form-label">Duration (minutes)</label>
+                    <input type="number" id="durationMinutes" th:field="*{durationMinutes}"
+                           class="form-control" th:classappend="${#fields.hasErrors('durationMinutes')} ? 'is-invalid' : ''"
+                           min="15" max="480" required>
+                    <span class="field-error" th:if="${#fields.hasErrors('durationMinutes')}" th:errors="*{durationMinutes}">Duration error</span>
+                </div>
+
+                
+                <div class="form-group">
+                    <label for="capacity" class="form-label">Capacity (seats)</label>
+                    <input type="number" id="capacity" th:field="*{capacity}"
+                           class="form-control" th:classappend="${#fields.hasErrors('capacity')} ? 'is-invalid' : ''"
+                           min="1" max="500" required>
+                    <span class="field-error" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}">Capacity error</span>
+                </div>
+            </div>
+
+            <div class="btn-group" style="margin-top: 1.5rem;">
+                <button type="submit" class="btn btn-primary" th:text="${buttonText}">Save</button>
+                <a th:href="@{/admin/workshops}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
