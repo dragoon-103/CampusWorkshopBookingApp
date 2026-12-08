@@ -13,12 +13,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/workshops")
 public class WorkshopApiController {
-    //routes
+
     private WorkshopService workshopService;
 
     public WorkshopApiController(WorkshopService workshopService) { this.workshopService = workshopService; }
 
-    // default get all workshops, searching by category is optional
+   
     @GetMapping
     public List<WorkshopResponse> getWorkshops(@RequestParam(required = false) String category) {
         if (category != null) {
@@ -28,21 +28,21 @@ public class WorkshopApiController {
         }
     }
 
-    //search workshops with a certain title keyword
+ 
     @GetMapping("by-title")
     public List<WorkshopResponse> search(@RequestParam String title){
         List<WorkshopResponse> workshops = workshopService.findByTitle(title);
         return workshops;
     }
 
-    //search workshops with a certain presenter
+    
     @GetMapping("by-presenter")
     public List<WorkshopResponse> presenter(@RequestParam String presenter){
         List<WorkshopResponse> workshops = workshopService.findByPresenter(presenter);
         return workshops;
     }
 
-    //get workshop using id
+    
     @GetMapping("/{id}")
     public ResponseEntity<WorkshopResponse> getWorkshop(@PathVariable long id) {
         WorkshopResponse workshop = workshopService.findById(id);
@@ -53,7 +53,7 @@ public class WorkshopApiController {
     }
 
 
-    //create a workshop
+  
     @PostMapping
     public ResponseEntity<WorkshopResponse> createWorkshop(@RequestBody WorkshopRequest request) {
         WorkshopResponse workshopsaved = workshopService.add(request);
@@ -63,7 +63,7 @@ public class WorkshopApiController {
         return ResponseEntity.status(HttpStatus.CREATED).body(workshopsaved);
     }
 
-    //update a workshop
+
     @PutMapping("/{id}")
     public ResponseEntity<WorkshopResponse> updateWorkshop(@PathVariable long id, @RequestBody WorkshopRequest request) {
         WorkshopResponse updated = workshopService.update(id, request);
@@ -73,7 +73,7 @@ public class WorkshopApiController {
         return ResponseEntity.status(HttpStatus.OK).body(updated);
     }
 
-    //delete a workshop
+  
     @DeleteMapping("/{id}")
     public ResponseEntity<WorkshopResponse> deleteWorkshop(@PathVariable long id) {
         boolean deleted = workshopService.delete(id);

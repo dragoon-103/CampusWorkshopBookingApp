@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage Workshops')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.75rem; color: #1e293b; font-weight: 700;">Manage workshops</h2>
+        <a th:href="@{/admin/workshops/new}" class="btn btn-primary">+ New workshop</a>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Starts</th>
+                    <th>Capacity</th>
+                    <th>Booked</th>
+                    <th>Seats left</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="w : ${workshops}">
+                    <td>
+                        <strong th:text="${w.title}">Workshop Title</strong>
+                    </td>
+                    <td th:text="${#temporals.format(w.startTime, 'MMM d, yyyy HH:mm')}">Starts</td>
+                    <td th:text="${w.capacity}">Capacity</td>
+                    <td th:text="${w.bookingCount}">Booked</td>
+                    <td th:text="${w.seatsLeft}">Seats left</td>
+                    <td>
+                        <div class="btn-group">
+                            <a th:href="@{/admin/workshops/{id}/edit(id=${w.id})}" class="btn btn-secondary btn-sm">Edit</a>
+                            <a th:href="@{/admin/workshops/{id}/registrations(id=${w.id})}" class="btn btn-secondary btn-sm">Registrations</a>
+                            <form th:action="@{/admin/workshops/{id}/delete(id=${w.id})}" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Are you sure you want to delete this workshop?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} ? ${title} + ' - Campus Workshops' : 'Campus Workshops'">Campus Workshops</title>
+    <link rel="stylesheet" th:href="@{/css/sharedstyle.css}">
+</head>
+<body>
+
+
+<header th:fragment="header" class="navbar">
+    <div class="nav-brand">
+        <a th:href="@{/}">
+            <span>🎓</span> Campus Workshops
+        </a>
+    </div>
+
+    <nav>
+        <ul class="nav-links">
+          
+            <li sec:authorize="isAnonymous()">
+                <a th:href="@{/login}">Log in</a>
+            </li>
+            <li sec:authorize="isAnonymous()">
+                <a th:href="@{/signup}">Sign up</a>
+            </li>
+
+           
+            <li sec:authorize="hasRole('STUDENT')">
+                <a th:href="@{/workshops}">Workshops</a>
+            </li>
+            <li sec:authorize="hasRole('STUDENT')">
+                <a th:href="@{/bookings}">My bookings</a>
+            </li>
+
+           
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin/workshops}">Manage workshops</a>
+            </li>
+
+            
+            <li sec:authorize="isAuthenticated()" class="nav-user">
+                <span th:text="${#authentication.principal.fullName}">User Name</span>
+            </li>
+            <li sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" class="logout-form">
+                    <button type="submit" class="btn-link">Log out</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+
+<div th:fragment="flash" class="flash-container">
+    <div th:if="${successMessage}" class="alert alert-success">
+        <span th:text="${successMessage}">Operation completed successfully.</span>
+    </div>
+    <div th:if="${errorMessage}" class="alert alert-danger">
+        <span th:text="${errorMessage}">An error occurred.</span>
+    </div>
+</div>
+
+
+<footer th:fragment="footer">
+    <p>&copy; 2026 Campus Workshop Booking System &bull; CPRO 2221 Capstone Project</p>
+</footer>
+
+</body>
+</html>

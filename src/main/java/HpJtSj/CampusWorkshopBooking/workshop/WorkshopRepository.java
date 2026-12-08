@@ -1,29 +1,44 @@
 package HpJtSj.CampusWorkshopBooking.workshop;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface WorkshopRepository extends JpaRepository<Workshop, Long> {
-    //interface includes these inherited methods for CRUD operations
-    //save(Workshop): returns saved entity with its ID, INSERT or UPDATE SQL equivilance
-    //findById(id): Returns Optional<Workshop>, empty if no row. SQL Equivilant SELECT ... WHERE id = ?
-    //findAll(),findAll(sort): Returns List<Workshop>, SQL Equivilant, SELECT ... (with ORDER BY)
-    //findAll(Pageable): Returns Page<Workshop>, one page plus the total count, SQL Equiv, SELECT ... LIMIT ? OFFSET? and SELECT count(*)
-    //existsById(id): Returns boolean, long, SQL Equiv, SELECT count(*) or similar
-    //deleteById(id),delete(Workshop): Returns nothing, SQL Equiv SELECT, then DELETE
-    //saveAll(...),findAllById(...): Returns Lists, SQL Equiv are batches of the above
 
-    //SEARCH by Title
+    
+    List<Workshop> findByStartTimeAfterOrderByStartTimeAsc(LocalDateTime now);
+
+    
+    List<Workshop> findAllByOrderByStartTimeAsc();
+
+    
+    @Query("SELECT w FROM Workshop w WHERE w.startTime > :now " +
+           "AND (:category IS NULL OR :category = '' OR LOWER(w.category) = LOWER(:category)) " +
+           "AND (:presenter IS NULL OR :presenter = '' OR LOWER(w.presenter) = LOWER(:presenter)) " +
+           "AND (:title IS NULL OR :title = '' OR LOWER(w.title) LIKE LOWER(CONCAT('%', :title, '%'))) " +
+           "ORDER BY w.startTime ASC")
+    List<Workshop> findFilteredUpcomingWorkshops(
+            @Param("now") LocalDateTime now,
+            @Param("category") String category,
+            @Param("presenter") String presenter,
+            @Param("title") String title
+    );
+
+   
+    @Query("SELECT DISTINCT w.category FROM Workshop w ORDER BY w.category ASC")
+    List<String> findDistinctCategories();
+
+    @Query("SELECT DISTINCT w.presenter FROM Workshop w ORDER BY w.presenter ASC")
+    List<String> findDistinctPresenters();
+
+    
     List<Workshop> findByTitleContainingIgnoreCaseOrderByIdAsc(String title);
-    //SEARCH by Category
     List<Workshop> findByCategoryContainingIgnoreCaseOrderByIdAsc(String category);
-    //SEARCH by Presenter
-    List<Workshop> findByPresenterContainingIgnoreCaseOrderByIdAsc(String category);
-
-
-    //checks for if this already exists
+    List<Workshop> findByPresenterContainingIgnoreCaseOrderByIdAsc(String presenter);
     boolean existsByTitleIgnoreCaseAndPresenterIgnoreCase(String title, String presenter);
-    //same as above but ignoring the ID, for updating
-    boolean existsByTitleIgnoreCaseAndPresenterIgnoreCaseAndIdNot(String title, String presenter, Long Id);
+    boolean existsByTitleIgnoreCaseAndPresenterIgnoreCaseAndIdNot(String title, String presenter, Long id);
 }

@@ -2,77 +2,131 @@ package HpJtSj.CampusWorkshopBooking.workshop;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-import java.util.Set;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "workshop")
 public class Workshop {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
+    @NotBlank
     @Size(max = 100)
     private String title;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 40)
+    @NotBlank
     @Size(max = 40)
     private String category;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
+    @NotBlank
     @Size(max = 100)
     private String presenter;
 
-    @Column(nullable = false)
+    @Column(name = "duration_minutes", nullable = false)
+    @Positive
     private int durationMinutes;
 
     @Column(nullable = false)
+    @Positive
     private int capacity;
-    //blank constructor for initial empty object
+
+    @Column(name = "start_time", nullable = false)
+    @NotNull
+    private LocalDateTime startTime;
+
     public Workshop() {
     }
-    //constructor for all the data
-    public Workshop(Long id, String title, String category, String presenter, int durationMinutes, int capacity){
+
+    public Workshop(Long id, String title, String category, String presenter, int durationMinutes, int capacity, LocalDateTime startTime) {
         this.id = id;
         this.title = title;
         this.category = category;
         this.presenter = presenter;
         this.durationMinutes = durationMinutes;
         this.capacity = capacity;
+        this.startTime = startTime;
     }
-    //constructor, for the DTO
-    public Workshop(String title, String category, String presenter, int durationMinutes, int capacity){
+
+    public Workshop(String title, String category, String presenter, int durationMinutes, int capacity, LocalDateTime startTime) {
         this.title = title;
         this.category = category;
         this.presenter = presenter;
         this.durationMinutes = durationMinutes;
         this.capacity = capacity;
+        this.startTime = startTime;
     }
 
-    //getters
-    public Long getId() { return id; }
-    public String getTitle() { return title; }
-    public String getCategory() { return category; }
-    public String getPresenter() { return presenter; }
-    public int getDurationMinutes() { return durationMinutes; }
-    public int getCapacity() { return capacity; }
+    public Long getId() {
+        return id;
+    }
 
-    //setters
-    public void setId() { this.id = id; }
-    public void setTitle() { this.title = title; }
-    public void setCategory() { this.category = category; }
-    public void setPresenter() { this.presenter = presenter; }
-    public void setDurationMinutes() { this.durationMinutes = durationMinutes; }
-    public void setCapacity() { this.capacity = capacity; }
+    public String getTitle() {
+        return title;
+    }
 
-    public void changeDetails(String title, String category, String presenter, int durationMinutes, int capacity) {
+    public String getCategory() {
+        return category;
+    }
+
+    public String getPresenter() {
+        return presenter;
+    }
+
+    public int getDurationMinutes() {
+        return durationMinutes;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public LocalDateTime getStartTime() {
+        return startTime;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public void setPresenter(String presenter) {
+        this.presenter = presenter;
+    }
+
+    public void setDurationMinutes(int durationMinutes) {
+        this.durationMinutes = durationMinutes;
+    }
+
+    public void setCapacity(int capacity) {
+        this.capacity = capacity;
+    }
+
+    public void setStartTime(LocalDateTime startTime) {
+        this.startTime = startTime;
+    }
+
+    public void changeDetails(String title, String category, String presenter, int durationMinutes, int capacity, LocalDateTime startTime) {
         this.title = title;
         this.category = category;
         this.presenter = presenter;
         this.durationMinutes = durationMinutes;
         this.capacity = capacity;
+        this.startTime = startTime;
     }
 }

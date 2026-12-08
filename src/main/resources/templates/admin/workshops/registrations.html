@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Registrations - ' + ${workshop.title})}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div style="margin-bottom: 1.5rem;">
+        <a th:href="@{/admin/workshops}" style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500;">
+            &larr; Back to workshops
+        </a>
+    </div>
+
+    <div class="card">
+        <h2 style="font-size: 1.75rem; color: #1e293b; font-weight: 700; margin-bottom: 0.25rem;">
+            Registrations: <span th:text="${workshop.title}">Workshop Title</span>
+        </h2>
+        <p style="color: #64748b; font-size: 1.05rem; margin-bottom: 1.5rem;">
+            <span th:text="${#temporals.format(workshop.startTime, 'MMM d, yyyy HH:mm')}">Date</span>,
+            <strong th:text="${bookedCount}">0</strong> booked,
+            <strong th:text="${seatsLeft}">25</strong> seats left of
+            <span th:text="${workshop.capacity}">25</span>.
+        </p>
+
+        <div class="table-responsive" th:if="${not #lists.isEmpty(registrations)}">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Email</th>
+                        <th>Booked on</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="reg : ${registrations}">
+                        <td>
+                            <strong th:text="${reg.studentName}">Student Name</strong>
+                        </td>
+                        <td th:text="${reg.studentEmail}">student@college.ca</td>
+                        <td th:text="${#temporals.format(reg.bookedAt, 'MMM d, yyyy HH:mm')}">Date</td>
+                        <td>
+                            <!-- Team of three extension: Remove registration as administrator -->
+                            <form th:action="@{/admin/bookings/{id}/remove(id=${reg.bookingId})}" method="post"
+                                  onsubmit="return confirm('Are you sure you want to remove this registration?');">
+                                <input type="hidden" name="workshopId" th:value="${workshop.id}">
+                                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${#lists.isEmpty(registrations)}" style="text-align: center; padding: 2rem; color: #64748b;">
+            <p>No students have booked this workshop yet.</p>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

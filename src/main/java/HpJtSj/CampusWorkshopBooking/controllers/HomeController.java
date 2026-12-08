@@ -1,27 +1,23 @@
 package HpJtSj.CampusWorkshopBooking.controllers;
 
-import HpJtSj.CampusWorkshopBooking.workshop.WorkshopResponse;
-import HpJtSj.CampusWorkshopBooking.workshop.WorkshopService;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
 
 @Controller
 public class HomeController {
-    private final WorkshopService workshopService;
-
-    public HomeController(WorkshopService workshopService) {
-        this.workshopService = workshopService;
-    }
 
     @GetMapping("/")
-    public String home(Model model) {
-        model.addAttribute("libraryname", "Workshop Booking Library");
-        int workshopServiceCount = workshopService.findAll().size();
+    public String index() {
+        return "index";
+    }
 
-        model.addAttribute("workshopcount", workshopServiceCount );
+    @GetMapping("/error/403")
+    public String accessDenied() {
+        return "error/403";
+    }
 
-        return "home";
+    @GetMapping("/error/404")
+    public String notFound() {
+        return "error/404";
     }
 }

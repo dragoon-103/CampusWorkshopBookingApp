@@ -1,78 +1,184 @@
 package HpJtSj.CampusWorkshopBooking.workshop;
 
+import HpJtSj.CampusWorkshopBooking.booking.BookingRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional(readOnly = true)
 public class WorkshopService {
-    private final WorkshopRepository workshopRepository;
-    public WorkshopService(WorkshopRepository workshopRepository) { this.workshopRepository = workshopRepository; }
 
-    //GET /workshops
+    private final WorkshopRepository workshopRepository;
+    private final BookingRepository bookingRepository;
+
+    public WorkshopService(WorkshopRepository workshopRepository, BookingRepository bookingRepository) {
+        this.workshopRepository = workshopRepository;
+        this.bookingRepository = bookingRepository;
+    }
+
+   
+    public List<WorkshopViewDto> getUpcomingWorkshops(Long studentId) {
+        LocalDateTime now = LocalDateTime.now();
+        List<Workshop> upcoming = workshopRepository.findByStartTimeAfterOrderByStartTimeAsc(now);
+        return upcoming.stream().map(w -> {
+            int bookings = bookingRepository.countByWorkshopId(w.getId());
+            boolean isBooked = studentId != null && bookingRepository.existsByStudentIdAndWorkshopId(studentId, w.getId());
+            return WorkshopViewDto.of(w, bookings, isBooked);
+        }).toList();
+    }
+
+    public List<WorkshopViewDto> getFilteredUpcomingWorkshops(String category, String presenter, String title, Long studentId) {
+        LocalDateTime now = LocalDateTime.now();
+        List<Workshop> list = workshopRepository.findFilteredUpcomingWorkshops(now, category, presenter, title);
+        return list.stream().map(w -> {
+            int bookings = bookingRepository.countByWorkshopId(w.getId());
+            boolean isBooked = studentId != null && bookingRepository.existsByStudentIdAndWorkshopId(studentId, w.getId());
+            return WorkshopViewDto.of(w, bookings, isBooked);
+        }).toList();
+    }
+
+    public Optional<WorkshopViewDto> getWorkshopDetails(Long id, Long studentId) {
+        return workshopRepository.findById(id).map(w -> {
+            int bookings = bookingRepository.countByWorkshopId(w.getId());
+            boolean isBooked = studentId != null && bookingRepository.existsByStudentIdAndWorkshopId(studentId, w.getId());
+            return WorkshopViewDto.of(w, bookings, isBooked);
+        });
+    }
+
+    public List<String> getCategories() {
+        return workshopRepository.findDistinctCategories();
+    }
+
+    public List<String> getPresenters() {
+        return workshopRepository.findDistinctPresenters();
+    }
+
+    
+
+    public List<WorkshopViewDto> getAllWorkshopsForAdmin() {
+        List<Workshop> all = workshopRepository.findAllByOrderByStartTimeAsc();
+        return all.stream().map(w -> {
+            int bookings = bookingRepository.countByWorkshopId(w.getId());
+            return WorkshopViewDto.of(w, bookings, false);
+        }).toList();
+    }
+
+    public Optional<Workshop> findEntityById(Long id) {
+        return workshopRepository.findById(id);
+    }
+
+    @Transactional
+    public Workshop createWorkshop(WorkshopForm form) {
+        if (!form.getStartTime().isAfter(LocalDateTime.now())) {
+            throw new IllegalArgumentException("A new workshop must start in the future.");
+        }
+        Workshop workshop = new Workshop(
+                form.getTitle().trim(),
+                form.getCategory().trim(),
+                form.getPresenter().trim(),
+                form.getDurationMinutes(),
+                form.getCapacity(),
+                form.getStartTime()
+        );
+        return workshopRepository.save(workshop);
+    }
+
+    @Transactional
+    public Workshop updateWorkshop(Long id, WorkshopForm form) {
+        Workshop workshop = workshopRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Workshop not found with id: " + id));
+
+        int currentBookings = bookingRepository.countByWorkshopId(id);
+        if (form.getCapacity() < currentBookings) {
+            throw new IllegalArgumentException("Capacity cannot be lower than the " + currentBookings + " seats already booked.");
+        }
+
+        workshop.changeDetails(
+                form.getTitle().trim(),
+                form.getCategory().trim(),
+                form.getPresenter().trim(),
+                form.getDurationMinutes(),
+                form.getCapacity(),
+                form.getStartTime()
+        );
+        return workshopRepository.save(workshop);
+    }
+
+    @Transactional
+    public void deleteWorkshop(Long id) {
+        Workshop workshop = workshopRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Workshop not found with id: " + id));
+
+        int currentBookings = bookingRepository.countByWorkshopId(id);
+        if (currentBookings > 0) {
+            throw new IllegalStateException("Workshop has bookings and cannot be deleted.");
+        }
+
+        workshopRepository.deleteById(id);
+    }
+
+  
+
     public List<WorkshopResponse> findAll() {
         return workshopRepository.findAll().stream()
                 .map(WorkshopResponse::from)
                 .toList();
     }
-    //GET /workshops/{id}
+
     public WorkshopResponse findById(long id) {
         return workshopRepository.findById(id)
                 .map(WorkshopResponse::from)
                 .orElse(null);
     }
-    //GET /workshops?category=career
+
     public List<WorkshopResponse> findByCategory(String category) {
         return workshopRepository.findByCategoryContainingIgnoreCaseOrderByIdAsc(category).stream()
                 .map(WorkshopResponse::from)
                 .toList();
     }
-    //the Additional requiremetns for 3 member group
-    //GET /workshops/search?title=python
+
     public List<WorkshopResponse> findByTitle(String title) {
         return workshopRepository.findByTitleContainingIgnoreCaseOrderByIdAsc(title).stream()
                 .map(WorkshopResponse::from)
                 .toList();
     }
-    //GET /workshops/by-presenter?presenter=James%20Wils
+
     public List<WorkshopResponse> findByPresenter(String presenter) {
         return workshopRepository.findByPresenterContainingIgnoreCaseOrderByIdAsc(presenter).stream()
                 .map(WorkshopResponse::from)
                 .toList();
     }
-    //POST Create new workshop at /workshops
+
     @Transactional
     public WorkshopResponse add(WorkshopRequest request) {
-        //if (WorkshopRepository.existsByTitleIgnoreCaseAndPresenterIgnoreCase(request.title(), request.presenter()))
-        //{
-        //    throw new DuplicateWorkshopException(request.title(),  request.presenter());
-        //}
-        Workshop workshop = new Workshop(request.title(), request.category(), request.presenter(), request.durationMinutes(), request.capacity());
+        LocalDateTime start = request.startTime() != null ? request.startTime() : LocalDateTime.now().plusDays(30);
+        Workshop workshop = new Workshop(request.title(), request.category(), request.presenter(), request.durationMinutes(), request.capacity(), start);
         return WorkshopResponse.from(workshopRepository.save(workshop));
     }
-    //PUT Update workshop by ID at /workshops/{id}
+
     @Transactional
-    public WorkshopResponse update(long id, WorkshopRequest request){
-        Workshop workshop = workshopRepository.findById(id).orElse(null); //orElseThrow(() -> new WorkshopNotFoundException(id));
-        //if (workshopRepository.existsByTitleIgnoreCaseAndPresenterIgnoreCaseAndIdNot(request.title(), request.presenter(), id)){
-        //    throw new DuplicateWorkshopException(request.title(),   request.presenter());
-        //}
-        if (workshop == null){
+    public WorkshopResponse update(long id, WorkshopRequest request) {
+        Workshop workshop = workshopRepository.findById(id).orElse(null);
+        if (workshop == null) {
             return null;
         }
-        workshop.changeDetails(request.title(), request.category(), request.presenter(), request.durationMinutes(), request.capacity());
+        LocalDateTime start = request.startTime() != null ? request.startTime() : workshop.getStartTime();
+        workshop.changeDetails(request.title(), request.category(), request.presenter(), request.durationMinutes(), request.capacity(), start);
         return WorkshopResponse.from(workshop);
-    };
-    //DELETE /workshops/{id}
+    }
+
     @Transactional
-    public boolean delete(long id){
-        Workshop workshop = workshopRepository.findById(id).orElse(null); //orElseThrow(() -> new WorkshopNotFoundException(id));
-        //if (!workshopRepository.existsById(id)){
-        //    throw new WorkshopNotFoundException(id);
-        //}
-        if (workshop == null){
+    public boolean delete(long id) {
+        Workshop workshop = workshopRepository.findById(id).orElse(null);
+        if (workshop == null) {
+            return false;
+        }
+        int count = bookingRepository.countByWorkshopId(id);
+        if (count > 0) {
             return false;
         }
         workshopRepository.deleteById(id);
