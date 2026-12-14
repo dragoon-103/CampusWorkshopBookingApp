@@ -2,6 +2,7 @@ package HpJtSj.CampusWorkshopBooking.booking;
 
 import java.time.LocalDateTime;
 
+//the DTO for the creation of a booking
 public record RegistrationDto(
         Long bookingId,
         String studentName,

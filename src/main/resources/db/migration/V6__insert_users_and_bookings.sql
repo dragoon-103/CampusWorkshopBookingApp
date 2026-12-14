@@ -1,9 +1,10 @@
 
 
+-- Defualt password is 'password' for the test users
 INSERT INTO app_user (id, full_name, email, password_hash, role) VALUES
-    (1, 'Site Admin', 'admin@college.ca', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.AQubh4a', 'ADMIN'),
-    (2, 'Emma Clarke', 'emma.clarke@college.ca', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.AQubh4a', 'STUDENT'),
-    (3, 'Liam Chen', 'liam.chen@college.ca', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.AQubh4a', 'STUDENT');
+    (1, 'Site Admin', 'admin@email.com', '$2a$10$ckw8MW6SUE7fE0h.Vt368O46lXjNt.DRi7K5ua3ZG0aJ.SUb6HExi', 'ADMIN'),
+    (2, 'Emma Clarke', 'user1@email.com', '$2a$10$ckw8MW6SUE7fE0h.Vt368O46lXjNt.DRi7K5ua3ZG0aJ.SUb6HExi', 'STUDENT'),
+    (3, 'Liam Chen', 'user2@email.com', '$2a$10$ckw8MW6SUE7fE0h.Vt368O46lXjNt.DRi7K5ua3ZG0aJ.SUb6HExi', 'STUDENT');
 
 
 INSERT INTO workshop (id, title, category, presenter, duration_minutes, capacity, start_time) VALUES

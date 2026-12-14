@@ -2,6 +2,7 @@ package HpJtSj.CampusWorkshopBooking.booking;
 
 import java.time.LocalDateTime;
 
+//used to prevent direct changes to the database before evefrything is confirmed and set.
 public record BookingDto(
         Long id,
         Long workshopId,

@@ -9,7 +9,7 @@ import java.util.Optional;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
 
-    
+    //Custom query info to get the info we want exactally
     @Query("SELECT b FROM Booking b JOIN FETCH b.workshop w WHERE b.student.id = :studentId ORDER BY w.startTime ASC")
     List<Booking> findByStudentIdOrderByWorkshopStartTimeAsc(@Param("studentId") Long studentId);
 
