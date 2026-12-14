@@ -4,7 +4,7 @@ import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
-//the form used in the Views to validate the information of a workshop before sendinging out
+//the form used in the Views to validate the information of a workshop before sending out
 public class WorkshopForm {
 
     private Long id;

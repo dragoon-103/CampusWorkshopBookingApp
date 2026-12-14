@@ -9,7 +9,7 @@
 </head>
 <body>
 
-
+<!--shared header layout, used by all pages-->
 <header th:fragment="header" class="navbar">
     <div class="nav-brand">
         <a th:href="@{/}">
@@ -19,7 +19,8 @@
 
     <nav>
         <ul class="nav-links">
-          
+
+            <!--display log in and sign up on the header if the user is not logged in-->
             <li sec:authorize="isAnonymous()">
                 <a th:href="@{/login}">Log in</a>
             </li>
@@ -27,7 +28,7 @@
                 <a th:href="@{/signup}">Sign up</a>
             </li>
 
-           
+           <!--display workshops and my bookings if the user has the "Student" role-->
             <li sec:authorize="hasRole('STUDENT')">
                 <a th:href="@{/workshops}">Workshops</a>
             </li>
@@ -35,12 +36,12 @@
                 <a th:href="@{/bookings}">My bookings</a>
             </li>
 
-           
+           <!--display manage workshops if user has the "admin" role-->
             <li sec:authorize="hasRole('ADMIN')">
                 <a th:href="@{/admin/workshops}">Manage workshops</a>
             </li>
 
-            
+            <!--display username and log out if user is logged in-->
             <li sec:authorize="isAuthenticated()" class="nav-user">
                 <span th:text="${#authentication.principal.fullName}">User Name</span>
             </li>
@@ -53,7 +54,7 @@
     </nav>
 </header>
 
-
+<!--message for successfully or unsuccessfully performing operations-->
 <div th:fragment="flash" class="flash-container">
     <div th:if="${successMessage}" class="alert alert-success">
         <span th:text="${successMessage}">Operation completed successfully.</span>

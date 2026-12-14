@@ -5,6 +5,7 @@
 
 <header th:replace="~{fragments/layout :: header}"></header>
 
+
 <main class="container">
     <div class="card card-auth">
         <div class="card-header" style="text-align: center;">
@@ -12,17 +13,20 @@
             <p>Access your workshop registrations and account</p>
         </div>
 
-        
+        <!--Display message that tells the user their credentials are incorrect-->
         <div th:if="${loginError}" class="alert alert-danger">
             <span th:text="${loginError}">Bad credentials</span>
         </div>
+        <!--Display message that confirms the user has logged out-->
         <div th:if="${logoutMessage}" class="alert alert-info">
             <span th:text="${logoutMessage}">You have been logged out.</span>
         </div>
+        <!--Disiplay message that confirms the user has registered successfully-->
         <div th:if="${successMessage}" class="alert alert-success">
             <span th:text="${successMessage}">Account registered successfully.</span>
         </div>
 
+        <!--call the login post method to log the user in using their provided credentials-->
         <form th:action="@{/login}" method="post">
             <div class="form-group">
                 <label for="username" class="form-label">Username (Email)</label>

@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
+//the class used to create workshops
 @Entity
 @Table(name = "workshop")
 public class Workshop {
@@ -46,6 +47,7 @@ public class Workshop {
     public Workshop() {
     }
 
+    //constructor
     public Workshop(Long id, String title, String category, String presenter, int durationMinutes, int capacity, LocalDateTime startTime) {
         this.id = id;
         this.title = title;
@@ -65,6 +67,7 @@ public class Workshop {
         this.startTime = startTime;
     }
 
+    //getters
     public Long getId() {
         return id;
     }
@@ -93,6 +96,7 @@ public class Workshop {
         return startTime;
     }
 
+    //setters
     public void setId(Long id) {
         this.id = id;
     }
@@ -121,6 +125,7 @@ public class Workshop {
         this.startTime = startTime;
     }
 
+    //change the details of the workshop (used by admin) - id cannot be changed
     public void changeDetails(String title, String category, String presenter, int durationMinutes, int capacity, LocalDateTime startTime) {
         this.title = title;
         this.category = category;

@@ -2,6 +2,7 @@ package HpJtSj.CampusWorkshopBooking.workshop;
 
 import java.time.LocalDateTime;
 
+//workshop DTO
 public record WorkshopViewDto(
         Long id,
         String title,

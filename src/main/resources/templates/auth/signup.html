@@ -12,12 +12,15 @@
             <p>Join campus workshops to develop your skills</p>
         </div>
 
+        <!--Display message if there is an error in registration-->
         <div th:if="${errorMessage}" class="alert alert-danger">
             <span th:text="${errorMessage}">Registration error</span>
         </div>
 
+        <!--call the signup post method and use it to register a new user-->
         <form th:action="@{/signup}" th:object="${signupForm}" method="post">
-     
+
+            <!--enter full name - check that it is under the max length and not null-->
             <div class="form-group">
                 <label for="fullName" class="form-label">Full name</label>
                 <input type="text" id="fullName" th:field="*{fullName}"
@@ -26,7 +29,7 @@
                 <span class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}">Full name error</span>
             </div>
 
-          
+            <!--enter email - check that it is under the max length and is properly formatted as an email, and not null-->
             <div class="form-group">
                 <label for="email" class="form-label">Email</label>
                 <input type="email" id="email" th:field="*{email}"
@@ -35,7 +38,7 @@
                 <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email error</span>
             </div>
 
-          
+            <!--enter password - check that it is over the minimum character limit and valid-->
             <div class="form-group">
                 <label for="password" class="form-label">Password</label>
                 <input type="password" id="password" th:field="*{password}"
@@ -44,7 +47,7 @@
                 <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Password error</span>
             </div>
 
-            
+            <!--confirm password-->
             <div class="form-group">
                 <label for="confirmPassword" class="form-label">Confirm password</label>
                 <input type="password" id="confirmPassword" th:field="*{confirmPassword}"

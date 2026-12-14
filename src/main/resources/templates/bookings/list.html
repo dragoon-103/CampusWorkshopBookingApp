@@ -13,6 +13,7 @@
         <a th:href="@{/workshops}" class="btn btn-primary btn-sm">+ Browse workshops</a>
     </div>
 
+    <!--Table containing all workshops-->
     <div class="table-responsive" th:if="${not #lists.isEmpty(bookings)}">
         <table>
             <thead>
@@ -24,13 +25,16 @@
                 </tr>
             </thead>
             <tbody>
+                <!--bookings column-->
                 <tr th:each="b : ${bookings}">
+                    <!--fetch the title, start time and booked time of the workshop-->
                     <td>
                         <a th:href="@{/workshops/{id}(id=${b.workshopId})}" style="font-weight: 600;"
                            th:text="${b.workshopTitle}">Workshop Title</a>
                     </td>
                     <td th:text="${#temporals.format(b.workshopStartTime, 'MMM d, yyyy HH:mm')}">Starts</td>
                     <td th:text="${#temporals.format(b.bookedAt, 'MMM d, yyyy HH:mm')}">Booked on</td>
+                    <!--buttons to cancel the workshop with a confirmation message-->
                     <td>
                         
                         <div th:if="${not b.isStarted}">
@@ -50,7 +54,7 @@
         </table>
     </div>
 
-    
+    <!--Display a message if the user has not yet booked anything-->
     <div th:if="${#lists.isEmpty(bookings)}" class="card" style="text-align: center; padding: 3rem;">
         <p style="font-size: 1.1rem; color: #64748b; margin-bottom: 1rem;">
             You have no bookings yet.

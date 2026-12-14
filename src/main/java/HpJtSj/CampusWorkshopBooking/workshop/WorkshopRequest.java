@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
+//workshop request object - does not include id
 public record WorkshopRequest(
         @NotBlank(message = "Title must not be blank")
         @Size(max = 100, message = "Must be at most 100 characters")

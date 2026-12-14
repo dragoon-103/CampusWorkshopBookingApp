@@ -2,6 +2,7 @@ package HpJtSj.CampusWorkshopBooking.workshop;
 
 import java.time.LocalDateTime;
 
+//workshop response object - includes all fields and uses getters to retrieve the value
 public record WorkshopResponse(
         Long id,
         String title,
