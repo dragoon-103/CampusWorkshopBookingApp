@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 @Controller
 public class HomeController {
+    //creates the workshop in memory to display on this page/controller
+    //for getting dynamic information based on the actual database
     private final WorkshopService workshopService;
 
     public HomeController(WorkshopService workshopService) {
